@@ -1,0 +1,413 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ordenamiento de arreglos de números reales</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#edf2ef;color:#21352d;font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;background:white;padding:clamp(18px,4vw,52px)}h1{font-size:clamp(32px,5vw,54px);line-height:1.07;margin:0 0 12px;max-width:880px}h2{color:#205b4e;border-bottom:2px solid #94baab;margin-top:34px}p,li{max-width:93ch}h3,h4{margin:15px 0 5px}
+table{font:14px/1.5 system-ui;width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:7px 8px;text-align:right;border-bottom:1px solid #d8e5dc}th{background:#e7f1e9}td:first-child,th:first-child{text-align:left}tbody tr:nth-child(even){background:#f6f9f7}.scroll,pre{overflow:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:12px;margin:12px 0}figure{margin:0;border:1px solid #d9e4df;padding:8px;border-radius:6px;break-inside:avoid}svg{width:100%;display:block}svg text{font:12px system-ui;fill:#345147}figcaption{text-align:center;font-size:12px}a,summary{color:#176148}summary{cursor:pointer}pre{background:#f2f5f2;padding:14px}nav a{margin-right:18px}@media print{body{background:white}main{padding:0}nav{display:none}h2,h3{break-after:avoid}.scroll{overflow:visible}table{font-size:10px}}</style>
+<main><h1>Ordenamiento de arreglos de números reales</h1>
+<p>Cinco algoritmos en Java y Python · De 100,000 a 1,000,000,000 de elementos</p>
+<nav><a href="#tiempos">Tiempos</a><a href="#memoria">Memoria</a><a href="#control">Control pseudoaleatorio</a><a href="#codigo">Código</a></nav>
+<h2>Datos del experimento</h2>
+<p>La serie principal utiliza arreglos densos de números de punto flotante de 32 bits, con muchos duplicados y desorden local. La distribución permite ejecutar los cinco métodos sobre el arreglo completo, incluido Bubble Sort. Cada posición ocupa cuatro bytes aun cuando su valor se repite. Los dos lenguajes reconstruyen exactamente las mismas entradas.</p>
+<p>Para un tamaño <i>n</i>, se toma <i>m</i> = ⌊√<i>n</i>⌋. Las primeras <i>n − m</i> posiciones contienen −0.25. Las restantes empiezan ordenadas y contienen valores de 0 a 63.75, espaciados en cuartos. Desde el último −0.25, se intercambian los elementos de cada pareja vecina. Cada elemento queda a una posición como máximo de su grupo ordenado. Para mil millones de elementos hay 31,622 valores distintos del valor de base.</p>
+<p>El control pseudoaleatorio utiliza los mismos 257 valores posibles y una mezcla determinista de los índices. Cambian tanto las frecuencias como el orden inicial. Este control muestra qué tan sensibles son los tiempos al tipo de entrada.</p><h2 id="tiempos">Tiempo de ordenamiento</h2><p>Milisegundos de cálculo. Para los tres tamaños menores se informa la mediana de tres ejecuciones independientes. Para los dos mayores se informa una ejecución por configuración.</p><h3>Java · ms</h3><div class='scroll'><table><thead><tr><th>Elementos</th><th>Bubble Sort</th><th>Mergesort</th><th>Tree Sort</th><th>Heapsort</th><th>Counting Sort</th></tr></thead><tbody><tr><td>100,000</td><td>1.51</td><td>2.49</td><td>2.97</td><td>1.63</td><td>1.61</td></tr><tr><td>1,000,000</td><td>5.14</td><td>5.02</td><td>5.99</td><td>6.40</td><td>5.47</td></tr><tr><td>10,000,000</td><td>14.12</td><td>8.86</td><td>16.19</td><td>18.12</td><td>16.19</td></tr><tr><td>100,000,000</td><td>91.99</td><td>35.75</td><td>64.97</td><td>94.95</td><td>102.01</td></tr><tr><td>1,000,000,000</td><td>850.55</td><td>277.14</td><td>613.85</td><td>869.42</td><td>942.10</td></tr></tbody></table></div><h3>Python · ms</h3><div class='scroll'><table><thead><tr><th>Elementos</th><th>Bubble Sort</th><th>Mergesort</th><th>Tree Sort</th><th>Heapsort</th><th>Counting Sort</th></tr></thead><tbody><tr><td>100,000</td><td>1.36</td><td>0.575</td><td>2.12</td><td>1.77</td><td>0.613</td></tr><tr><td>1,000,000</td><td>14.69</td><td>0.867</td><td>5.76</td><td>6.86</td><td>4.45</td></tr><tr><td>10,000,000</td><td>144.19</td><td>2.86</td><td>8.23</td><td>29.61</td><td>43.14</td></tr><tr><td>100,000,000</td><td>1,387.18</td><td>21.26</td><td>35.56</td><td>148.26</td><td>401.99</td></tr><tr><td>1,000,000,000</td><td>14,035.94</td><td>230.05</td><td>316.29</td><td>948.82</td><td>4,014.60</td></tr></tbody></table></div><p>Ambos ejes usan una escala logarítmica. En las gráficas de memoria varias curvas se superponen porque el arreglo representa la mayor parte del consumo.</p><div class='grid'><figure><h4>Java · ms</h4><svg role="img" viewBox="0 0 550 260"><title>Java · ms por tamaño de entrada</title><path d="M68 220.0H500" stroke="#d4dfdb"/><text x="60" y="224.0" text-anchor="end">1</text><path d="M68 155.33333333333331H500" stroke="#d4dfdb"/><text x="60" y="159.33333333333331" text-anchor="end">10</text><path d="M68 90.66666666666666H500" stroke="#d4dfdb"/><text x="60" y="94.66666666666666" text-anchor="end">100</text><path d="M68 26.0H500" stroke="#d4dfdb"/><text x="60" y="30.0" text-anchor="end">1000</text><text x="68" y="246" text-anchor="middle">100 mil</text><text x="176" y="246" text-anchor="middle">1 millón</text><text x="284" y="246" text-anchor="middle">10 M</text><text x="392" y="246" text-anchor="middle">100 M</text><text x="500" y="246" text-anchor="middle">1,000 M</text><polyline fill="none" stroke="#087774" stroke-width="2.3" points="68.00,208.41 176.00,174.02 284.00,145.63 392.00,93.01 500.00,30.55"/><circle r="3.1" cx="68" cy="208.41128220861182" fill="#087774"><title>Bubble · 100,000 · 1.51 ms</title></circle><circle r="3.1" cx="176" cy="174.01782907311556" fill="#087774"><title>Bubble · 1,000,000 · 5.14 ms</title></circle><circle r="3.1" cx="284" cy="145.63487513458932" fill="#087774"><title>Bubble · 10,000,000 · 14.12 ms</title></circle><circle r="3.1" cx="392" cy="93.01070727452993" fill="#087774"><title>Bubble · 100,000,000 · 91.99 ms</title></circle><circle r="3.1" cx="500" cy="30.54610285218868" fill="#087774"><title>Bubble · 1,000,000,000 · 850.55 ms</title></circle><polyline fill="none" stroke="#b74d1d" stroke-width="2.3" points="68.00,194.36 176.00,174.68 284.00,158.73 392.00,119.55 500.00,62.04"/><circle r="3.1" cx="68" cy="194.35656021016547" fill="#b74d1d"><title>Merge · 100,000 · 2.49 ms</title></circle><circle r="3.1" cx="176" cy="174.67552109336788" fill="#b74d1d"><title>Merge · 1,000,000 · 5.02 ms</title></circle><circle r="3.1" cx="284" cy="158.73420425978645" fill="#b74d1d"><title>Merge · 10,000,000 · 8.86 ms</title></circle><circle r="3.1" cx="392" cy="119.55143790532003" fill="#b74d1d"><title>Merge · 100,000,000 · 35.75 ms</title></circle><circle r="3.1" cx="500" cy="62.038652512872375" fill="#b74d1d"><title>Merge · 1,000,000,000 · 277.14 ms</title></circle><polyline fill="none" stroke="#594eb1" stroke-width="2.3" points="68.00,189.39 176.00,169.72 284.00,141.80 392.00,102.78 500.00,39.71"/><circle r="3.1" cx="68" cy="189.38684058300075" fill="#594eb1"><title>Tree · 100,000 · 2.97 ms</title></circle><circle r="3.1" cx="176" cy="169.7207731299272" fill="#594eb1"><title>Tree · 1,000,000 · 5.99 ms</title></circle><circle r="3.1" cx="284" cy="141.8008228682064" fill="#594eb1"><title>Tree · 10,000,000 · 16.19 ms</title></circle><circle r="3.1" cx="392" cy="102.775826478324" fill="#594eb1"><title>Tree · 100,000,000 · 64.97 ms</title></circle><circle r="3.1" cx="500" cy="39.70545815448688" fill="#594eb1"><title>Tree · 1,000,000,000 · 613.85 ms</title></circle><polyline fill="none" stroke="#a33269" stroke-width="2.3" points="68.00,206.30 176.00,167.88 284.00,138.64 392.00,92.12 500.00,29.93"/><circle r="3.1" cx="68" cy="206.29921814420234" fill="#a33269"><title>Heap · 100,000 · 1.63 ms</title></circle><circle r="3.1" cx="176" cy="167.87668401312496" fill="#a33269"><title>Heap · 1,000,000 · 6.40 ms</title></circle><circle r="3.1" cx="284" cy="138.64344358175805" fill="#a33269"><title>Heap · 10,000,000 · 18.12 ms</title></circle><circle r="3.1" cx="392" cy="92.12101594062875" fill="#a33269"><title>Heap · 100,000,000 · 94.95 ms</title></circle><circle r="3.1" cx="500" cy="29.929859485261773" fill="#a33269"><title>Heap · 1,000,000,000 · 869.42 ms</title></circle><polyline fill="none" stroke="#306da3" stroke-width="2.3" points="68.00,206.69 176.00,172.29 284.00,141.80 392.00,90.11 500.00,27.68"/><circle r="3.1" cx="68" cy="206.6898760280959" fill="#306da3"><title>Counting · 100,000 · 1.61 ms</title></circle><circle r="3.1" cx="176" cy="172.2850355739219" fill="#306da3"><title>Counting · 1,000,000 · 5.47 ms</title></circle><circle r="3.1" cx="284" cy="141.79527269898517" fill="#306da3"><title>Counting · 10,000,000 · 16.19 ms</title></circle><circle r="3.1" cx="392" cy="90.1083196162426" fill="#306da3"><title>Counting · 100,000,000 · 102.01 ms</title></circle><circle r="3.1" cx="500" cy="27.675051478194717" fill="#306da3"><title>Counting · 1,000,000,000 · 942.10 ms</title></circle></svg><figcaption><span style="color:#087774">● Bubble</span> &nbsp; <span style="color:#b74d1d">● Merge</span> &nbsp; <span style="color:#594eb1">● Tree</span> &nbsp; <span style="color:#a33269">● Heap</span> &nbsp; <span style="color:#306da3">● Counting</span></figcaption></figure><figure><h4>Python · ms</h4><svg role="img" viewBox="0 0 550 260"><title>Python · ms por tamaño de entrada</title><path d="M68 220.0H500" stroke="#d4dfdb"/><text x="60" y="224.0" text-anchor="end">0.1</text><path d="M68 187.66666666666666H500" stroke="#d4dfdb"/><text x="60" y="191.66666666666666" text-anchor="end">1</text><path d="M68 155.33333333333331H500" stroke="#d4dfdb"/><text x="60" y="159.33333333333331" text-anchor="end">10</text><path d="M68 123.0H500" stroke="#d4dfdb"/><text x="60" y="127.0" text-anchor="end">100</text><path d="M68 90.66666666666666H500" stroke="#d4dfdb"/><text x="60" y="94.66666666666666" text-anchor="end">1000</text><path d="M68 58.33333333333334H500" stroke="#d4dfdb"/><text x="60" y="62.33333333333334" text-anchor="end">10000</text><path d="M68 26.0H500" stroke="#d4dfdb"/><text x="60" y="30.0" text-anchor="end">100000</text><text x="68" y="246" text-anchor="middle">100 mil</text><text x="176" y="246" text-anchor="middle">1 millón</text><text x="284" y="246" text-anchor="middle">10 M</text><text x="392" y="246" text-anchor="middle">100 M</text><text x="500" y="246" text-anchor="middle">1,000 M</text><polyline fill="none" stroke="#087774" stroke-width="2.3" points="68.00,183.40 176.00,149.93 284.00,117.86 392.00,86.07 500.00,53.57"/><circle r="3.1" cx="68" cy="183.3975208274109" fill="#087774"><title>Bubble · 100,000 · 1.36 ms</title></circle><circle r="3.1" cx="176" cy="149.93028566787552" fill="#087774"><title>Bubble · 1,000,000 · 14.69 ms</title></circle><circle r="3.1" cx="284" cy="117.86113603556662" fill="#087774"><title>Bubble · 10,000,000 · 144.19 ms</title></circle><circle r="3.1" cx="392" cy="86.0710246922591" fill="#087774"><title>Bubble · 100,000,000 · 1,387.18 ms</title></circle><circle r="3.1" cx="500" cy="53.57252963686125" fill="#087774"><title>Bubble · 1,000,000,000 · 14,035.94 ms</title></circle><polyline fill="none" stroke="#b74d1d" stroke-width="2.3" points="68.00,195.43 176.00,189.68 284.00,172.90 392.00,144.74 500.00,111.30"/><circle r="3.1" cx="68" cy="195.43008190650886" fill="#b74d1d"><title>Merge · 100,000 · 0.575 ms</title></circle><circle r="3.1" cx="176" cy="189.67557557776854" fill="#b74d1d"><title>Merge · 1,000,000 · 0.867 ms</title></circle><circle r="3.1" cx="284" cy="172.89709072381174" fill="#b74d1d"><title>Merge · 10,000,000 · 2.86 ms</title></circle><circle r="3.1" cx="392" cy="144.74291387395758" fill="#b74d1d"><title>Merge · 100,000,000 · 21.26 ms</title></circle><circle r="3.1" cx="500" cy="111.3010199446501" fill="#b74d1d"><title>Merge · 1,000,000,000 · 230.05 ms</title></circle><polyline fill="none" stroke="#594eb1" stroke-width="2.3" points="68.00,177.13 176.00,163.09 284.00,158.08 392.00,137.52 500.00,106.83"/><circle r="3.1" cx="68" cy="177.13237261728986" fill="#594eb1"><title>Tree · 100,000 · 2.12 ms</title></circle><circle r="3.1" cx="176" cy="163.09162373142954" fill="#594eb1"><title>Tree · 1,000,000 · 5.76 ms</title></circle><circle r="3.1" cx="284" cy="158.07624803575766" fill="#594eb1"><title>Tree · 10,000,000 · 8.23 ms</title></circle><circle r="3.1" cx="392" cy="137.51985110358288" fill="#594eb1"><title>Tree · 100,000,000 · 35.56 ms</title></circle><circle r="3.1" cx="500" cy="106.83066331973656" fill="#594eb1"><title>Tree · 1,000,000,000 · 316.29 ms</title></circle><polyline fill="none" stroke="#a33269" stroke-width="2.3" points="68.00,179.61 176.00,160.63 284.00,140.09 392.00,117.47 500.00,91.40"/><circle r="3.1" cx="68" cy="179.60925311102068" fill="#a33269"><title>Heap · 100,000 · 1.77 ms</title></circle><circle r="3.1" cx="176" cy="160.62654377922425" fill="#a33269"><title>Heap · 1,000,000 · 6.86 ms</title></circle><circle r="3.1" cx="284" cy="140.0893045585595" fill="#a33269"><title>Heap · 10,000,000 · 29.61 ms</title></circle><circle r="3.1" cx="392" cy="117.4703093784563" fill="#a33269"><title>Heap · 100,000,000 · 148.26 ms</title></circle><circle r="3.1" cx="500" cy="91.40435692040191" fill="#a33269"><title>Heap · 1,000,000,000 · 948.82 ms</title></circle><polyline fill="none" stroke="#306da3" stroke-width="2.3" points="68.00,194.53 176.00,166.69 284.00,134.81 392.00,103.46 500.00,71.15"/><circle r="3.1" cx="68" cy="194.5319074751044" fill="#306da3"><title>Counting · 100,000 · 0.613 ms</title></circle><circle r="3.1" cx="176" cy="166.69167093166948" fill="#306da3"><title>Counting · 1,000,000 · 4.45 ms</title></circle><circle r="3.1" cx="284" cy="134.80573741821843" fill="#306da3"><title>Counting · 10,000,000 · 43.14 ms</title></circle><circle r="3.1" cx="392" cy="103.46363007994778" fill="#306da3"><title>Counting · 100,000,000 · 401.99 ms</title></circle><circle r="3.1" cx="500" cy="71.14890310260785" fill="#306da3"><title>Counting · 1,000,000,000 · 4,014.60 ms</title></circle></svg><figcaption><span style="color:#087774">● Bubble</span> &nbsp; <span style="color:#b74d1d">● Merge</span> &nbsp; <span style="color:#594eb1">● Tree</span> &nbsp; <span style="color:#a33269">● Heap</span> &nbsp; <span style="color:#306da3">● Counting</span></figcaption></figure></div><h2 id="memoria">Pico de memoria residente</h2><p>MiB por proceso (1 MiB = 1,048,576 bytes). Se muestra el mayor pico entre los ensayos disponibles. Incluye el arreglo, el entorno de ejecución y los auxiliares del algoritmo. El arreglo de mil millones de elementos ocupa por sí solo 3,814.70 MiB.</p><h3>Java · MiB</h3><div class='scroll'><table><thead><tr><th>Elementos</th><th>Bubble Sort</th><th>Mergesort</th><th>Tree Sort</th><th>Heapsort</th><th>Counting Sort</th></tr></thead><tbody><tr><td>100,000</td><td>39.48</td><td>39.64</td><td>39.49</td><td>39.48</td><td>39.52</td></tr><tr><td>1,000,000</td><td>43.89</td><td>44.79</td><td>44.30</td><td>44.02</td><td>44.14</td></tr><tr><td>10,000,000</td><td>78.45</td><td>78.82</td><td>78.71</td><td>78.59</td><td>78.51</td></tr><tr><td>100,000,000</td><td>423.45</td><td>423.68</td><td>423.85</td><td>423.73</td><td>423.48</td></tr><tr><td>1,000,000,000</td><td>3,871.86</td><td>3,872.18</td><td>3,872.07</td><td>3,871.86</td><td>3,871.87</td></tr></tbody></table></div><h3>Python · MiB</h3><div class='scroll'><table><thead><tr><th>Elementos</th><th>Bubble Sort</th><th>Mergesort</th><th>Tree Sort</th><th>Heapsort</th><th>Counting Sort</th></tr></thead><tbody><tr><td>100,000</td><td>32.96</td><td>32.93</td><td>32.97</td><td>32.98</td><td>32.95</td></tr><tr><td>1,000,000</td><td>38.64</td><td>33.72</td><td>33.73</td><td>34.12</td><td>38.58</td></tr><tr><td>10,000,000</td><td>73.37</td><td>68.02</td><td>68.10</td><td>68.60</td><td>72.69</td></tr><tr><td>100,000,000</td><td>416.18</td><td>411.42</td><td>411.36</td><td>412.02</td><td>416.15</td></tr><tr><td>1,000,000,000</td><td>3,849.33</td><td>3,845.31</td><td>3,844.99</td><td>3,844.91</td><td>3,849.00</td></tr></tbody></table></div><p>Ambos ejes usan una escala logarítmica. En las gráficas de memoria varias curvas se superponen porque el arreglo representa la mayor parte del consumo.</p><div class='grid'><figure><h4>Java · MiB</h4><svg role="img" viewBox="0 0 550 260"><title>Java · MiB por tamaño de entrada</title><path d="M68 220.0H500" stroke="#d4dfdb"/><text x="60" y="224.0" text-anchor="end">10</text><path d="M68 155.33333333333331H500" stroke="#d4dfdb"/><text x="60" y="159.33333333333331" text-anchor="end">100</text><path d="M68 90.66666666666666H500" stroke="#d4dfdb"/><text x="60" y="94.66666666666666" text-anchor="end">1000</text><path d="M68 26.0H500" stroke="#d4dfdb"/><text x="60" y="30.0" text-anchor="end">10000</text><text x="68" y="246" text-anchor="middle">100 mil</text><text x="176" y="246" text-anchor="middle">1 millón</text><text x="284" y="246" text-anchor="middle">10 M</text><text x="392" y="246" text-anchor="middle">100 M</text><text x="500" y="246" text-anchor="middle">1,000 M</text><polyline fill="none" stroke="#087774" stroke-width="2.3" points="68.00,181.44 176.00,178.46 284.00,162.15 392.00,114.80 500.00,52.65"/><circle r="3.1" cx="68" cy="181.43672341782326" fill="#087774"><title>Bubble · 100,000 · 39.48 MiB</title></circle><circle r="3.1" cx="176" cy="178.45995918258933" fill="#087774"><title>Bubble · 1,000,000 · 43.89 MiB</title></circle><circle r="3.1" cx="284" cy="162.14853733541693" fill="#087774"><title>Bubble · 10,000,000 · 78.45 MiB</title></circle><circle r="3.1" cx="392" cy="114.80018027560949" fill="#087774"><title>Bubble · 100,000,000 · 423.45 MiB</title></circle><circle r="3.1" cx="500" cy="52.64786745411652" fill="#087774"><title>Bubble · 1,000,000,000 · 3,871.86 MiB</title></circle><polyline fill="none" stroke="#b74d1d" stroke-width="2.3" points="68.00,181.32 176.00,177.89 284.00,162.02 392.00,114.79 500.00,52.65"/><circle r="3.1" cx="68" cy="181.32301571927863" fill="#b74d1d"><title>Merge · 100,000 · 39.64 MiB</title></circle><circle r="3.1" cx="176" cy="177.893328603901" fill="#b74d1d"><title>Merge · 1,000,000 · 44.79 MiB</title></circle><circle r="3.1" cx="284" cy="162.0187913450251" fill="#b74d1d"><title>Merge · 10,000,000 · 78.82 MiB</title></circle><circle r="3.1" cx="392" cy="114.78515801395584" fill="#b74d1d"><title>Merge · 100,000,000 · 423.68 MiB</title></circle><circle r="3.1" cx="500" cy="52.64554417635949" fill="#b74d1d"><title>Merge · 1,000,000,000 · 3,872.18 MiB</title></circle><polyline fill="none" stroke="#594eb1" stroke-width="2.3" points="68.00,181.43 176.00,178.20 284.00,162.06 392.00,114.77 500.00,52.65"/><circle r="3.1" cx="68" cy="181.42560969528154" fill="#594eb1"><title>Tree · 100,000 · 39.49 MiB</title></circle><circle r="3.1" cx="176" cy="178.1962541794009" fill="#594eb1"><title>Tree · 1,000,000 · 44.30 MiB</title></circle><circle r="3.1" cx="284" cy="162.05639782597865" fill="#594eb1"><title>Tree · 10,000,000 · 78.71 MiB</title></circle><circle r="3.1" cx="392" cy="114.77350834409397" fill="#594eb1"><title>Tree · 100,000,000 · 423.85 MiB</title></circle><circle r="3.1" cx="500" cy="52.64630913683723" fill="#594eb1"><title>Tree · 1,000,000,000 · 3,872.07 MiB</title></circle><polyline fill="none" stroke="#a33269" stroke-width="2.3" points="68.00,181.43 176.00,178.38 284.00,162.10 392.00,114.78 500.00,52.65"/><circle r="3.1" cx="68" cy="181.43116600680355" fill="#a33269"><title>Heap · 100,000 · 39.48 MiB</title></circle><circle r="3.1" cx="176" cy="178.38008887921137" fill="#a33269"><title>Heap · 1,000,000 · 44.02 MiB</title></circle><circle r="3.1" cx="284" cy="162.1010337769603" fill="#a33269"><title>Heap · 10,000,000 · 78.59 MiB</title></circle><circle r="3.1" cx="392" cy="114.78153315435213" fill="#a33269"><title>Heap · 100,000,000 · 423.73 MiB</title></circle><circle r="3.1" cx="500" cy="52.6478391203033" fill="#a33269"><title>Heap · 1,000,000,000 · 3,871.86 MiB</title></circle><polyline fill="none" stroke="#306da3" stroke-width="2.3" points="68.00,181.41 176.00,178.30 284.00,162.13 392.00,114.80 500.00,52.65"/><circle r="3.1" cx="68" cy="181.4089473533532" fill="#306da3"><title>Counting · 100,000 · 39.52 MiB</title></circle><circle r="3.1" cx="176" cy="178.29795984515013" fill="#306da3"><title>Counting · 1,000,000 · 44.14 MiB</title></circle><circle r="3.1" cx="284" cy="162.1275699777277" fill="#306da3"><title>Counting · 10,000,000 · 78.51 MiB</title></circle><circle r="3.1" cx="392" cy="114.79810776173059" fill="#306da3"><title>Counting · 100,000,000 · 423.48 MiB</title></circle><circle r="3.1" cx="500" cy="52.647810786518676" fill="#306da3"><title>Counting · 1,000,000,000 · 3,871.87 MiB</title></circle></svg><figcaption><span style="color:#087774">● Bubble</span> &nbsp; <span style="color:#b74d1d">● Merge</span> &nbsp; <span style="color:#594eb1">● Tree</span> &nbsp; <span style="color:#a33269">● Heap</span> &nbsp; <span style="color:#306da3">● Counting</span></figcaption></figure><figure><h4>Python · MiB</h4><svg role="img" viewBox="0 0 550 260"><title>Python · MiB por tamaño de entrada</title><path d="M68 220.0H500" stroke="#d4dfdb"/><text x="60" y="224.0" text-anchor="end">10</text><path d="M68 155.33333333333331H500" stroke="#d4dfdb"/><text x="60" y="159.33333333333331" text-anchor="end">100</text><path d="M68 90.66666666666666H500" stroke="#d4dfdb"/><text x="60" y="94.66666666666666" text-anchor="end">1000</text><path d="M68 26.0H500" stroke="#d4dfdb"/><text x="60" y="30.0" text-anchor="end">10000</text><text x="68" y="246" text-anchor="middle">100 mil</text><text x="176" y="246" text-anchor="middle">1 millón</text><text x="284" y="246" text-anchor="middle">10 M</text><text x="392" y="246" text-anchor="middle">100 M</text><text x="500" y="246" text-anchor="middle">1,000 M</text><polyline fill="none" stroke="#087774" stroke-width="2.3" points="68.00,186.50 176.00,182.04 284.00,164.03 392.00,115.29 500.00,52.81"/><circle r="3.1" cx="68" cy="186.5026953958672" fill="#087774"><title>Bubble · 100,000 · 32.96 MiB</title></circle><circle r="3.1" cx="176" cy="182.04065136970422" fill="#087774"><title>Bubble · 1,000,000 · 38.64 MiB</title></circle><circle r="3.1" cx="284" cy="164.03087901518518" fill="#087774"><title>Bubble · 10,000,000 · 73.37 MiB</title></circle><circle r="3.1" cx="392" cy="115.28650310863928" fill="#087774"><title>Bubble · 100,000,000 · 416.18 MiB</title></circle><circle r="3.1" cx="500" cy="52.81174584159001" fill="#087774"><title>Bubble · 1,000,000,000 · 3,849.33 MiB</title></circle><polyline fill="none" stroke="#b74d1d" stroke-width="2.3" points="68.00,186.53 176.00,185.86 284.00,166.16 392.00,115.61 500.00,52.84"/><circle r="3.1" cx="68" cy="186.52933459776625" fill="#b74d1d"><title>Merge · 100,000 · 32.93 MiB</title></circle><circle r="3.1" cx="176" cy="185.86431184185903" fill="#b74d1d"><title>Merge · 1,000,000 · 33.72 MiB</title></circle><circle r="3.1" cx="284" cy="166.15635828883538" fill="#b74d1d"><title>Merge · 10,000,000 · 68.02 MiB</title></circle><circle r="3.1" cx="392" cy="115.60968280074735" fill="#b74d1d"><title>Merge · 100,000,000 · 411.42 MiB</title></circle><circle r="3.1" cx="500" cy="52.84111582762699" fill="#b74d1d"><title>Merge · 1,000,000,000 · 3,845.31 MiB</title></circle><polyline fill="none" stroke="#594eb1" stroke-width="2.3" points="68.00,186.49 176.00,185.85 284.00,166.12 392.00,115.61 500.00,52.84"/><circle r="3.1" cx="68" cy="186.49271220606016" fill="#594eb1"><title>Tree · 100,000 · 32.97 MiB</title></circle><circle r="3.1" cx="176" cy="185.85130078001112" fill="#594eb1"><title>Tree · 1,000,000 · 33.73 MiB</title></circle><circle r="3.1" cx="284" cy="166.12250906348913" fill="#594eb1"><title>Tree · 10,000,000 · 68.10 MiB</title></circle><circle r="3.1" cx="392" cy="115.61394952462149" fill="#594eb1"><title>Tree · 100,000,000 · 411.36 MiB</title></circle><circle r="3.1" cx="500" cy="52.843426809345004" fill="#594eb1"><title>Tree · 1,000,000,000 · 3,844.99 MiB</title></circle><polyline fill="none" stroke="#a33269" stroke-width="2.3" points="68.00,186.48 176.00,185.53 284.00,165.92 392.00,115.57 500.00,52.84"/><circle r="3.1" cx="68" cy="186.4827325637296" fill="#a33269"><title>Heap · 100,000 · 32.98 MiB</title></circle><circle r="3.1" cx="176" cy="185.5311829542075" fill="#a33269"><title>Heap · 1,000,000 · 34.12 MiB</title></circle><circle r="3.1" cx="284" cy="165.91706751463877" fill="#a33269"><title>Heap · 10,000,000 · 68.60 MiB</title></circle><circle r="3.1" cx="392" cy="115.5686486949611" fill="#a33269"><title>Heap · 100,000,000 · 412.02 MiB</title></circle><circle r="3.1" cx="500" cy="52.84402598379657" fill="#a33269"><title>Heap · 1,000,000,000 · 3,844.91 MiB</title></circle><polyline fill="none" stroke="#306da3" stroke-width="2.3" points="68.00,186.51 176.00,182.08 284.00,164.29 392.00,115.29 500.00,52.81"/><circle r="3.1" cx="68" cy="186.51268213567363" fill="#306da3"><title>Counting · 100,000 · 32.95 MiB</title></circle><circle r="3.1" cx="176" cy="182.08327450202643" fill="#306da3"><title>Counting · 1,000,000 · 38.58 MiB</title></circle><circle r="3.1" cx="284" cy="164.2907614362936" fill="#306da3"><title>Counting · 10,000,000 · 72.69 MiB</title></circle><circle r="3.1" cx="392" cy="115.28861198070443" fill="#306da3"><title>Counting · 100,000,000 · 416.15 MiB</title></circle><circle r="3.1" cx="500" cy="52.81416841588313" fill="#306da3"><title>Counting · 1,000,000,000 · 3,849.00 MiB</title></circle></svg><figcaption><span style="color:#087774">● Bubble</span> &nbsp; <span style="color:#b74d1d">● Merge</span> &nbsp; <span style="color:#594eb1">● Tree</span> &nbsp; <span style="color:#a33269">● Heap</span> &nbsp; <span style="color:#306da3">● Counting</span></figcaption></figure></div><h2 id="control">Control con 100,000 valores en orden pseudoaleatorio</h2><p>Una ejecución adicional por algoritmo y lenguaje. La verificación compara cada elemento de la salida con una copia ordenada por la biblioteca estándar.</p><div class='scroll'><table><thead><tr><th>Algoritmo</th><th>Java · ms</th><th>Python · ms</th><th>Java · MiB</th><th>Python · MiB</th></tr></thead><tbody><tr><td>Bubble Sort</td><td>14,941.39</td><td>18,250.70</td><td>39.90</td><td>33.19</td></tr><tr><td>Mergesort</td><td>19.19</td><td>601.52</td><td>50.05</td><td>33.26</td></tr><tr><td>Tree Sort</td><td>8.65</td><td>82.62</td><td>40.10</td><td>34.09</td></tr><tr><td>Heapsort</td><td>10.39</td><td>406.01</td><td>40.11</td><td>32.47</td></tr><tr><td>Counting Sort</td><td>2.13</td><td>0.616</td><td>39.61</td><td>32.68</td></tr></tbody></table></div><h2>Interpretación de resultados</h2><p>En Java, Mergesort obtuvo el menor tiempo con mil millones de elementos de la serie principal (277.14 ms). Con 100,000 elementos, Bubble Sort pasó de 1.51 ms en la serie principal a 14,941.39 ms en el control pseudoaleatorio. La entrada casi ordenada requiere una pasada con intercambios y otra de confirmación.</p><p>En Python, Mergesort obtuvo el menor tiempo con mil millones de elementos de la serie principal (230.05 ms). Con 100,000 elementos, Bubble Sort pasó de 1.36 ms en la serie principal a 18,250.70 ms en el control pseudoaleatorio. La entrada casi ordenada requiere una pasada con intercambios y otra de confirmación.</p><p>La tabla de memoria mide el proceso completo. No sirve para inferir, por sí sola, la complejidad espacial de cada algoritmo. Por ejemplo, la serie principal favorece a Mergesort porque contiene tramos largos ya ordenados y apenas requiere copiar elementos al fusionarlos.</p>
+<h2>Implementaciones y metodología</h2><ul>
+<li><b>Bubble Sort.</b> Pasadas sucesivas de izquierda a derecha y parada cuando no hay intercambios. Java compara vecinos directamente. En Python se calcula la misma pasada por bloques con NumPy: el elemento que avanza hacia la derecha es el máximo del prefijo, y en cada posición queda el menor entre el siguiente valor y ese máximo. El máximo se conserva al pasar de bloque. Mejor caso O(n), peor O(n²).</li>
+<li><b>Mergesort natural.</b> Detecta tramos ascendentes y los fusiona por pares hasta que queda uno. Una búsqueda binaria delimita el solapamiento y solo se copia la parte izquierda necesaria. Peor tiempo O(n log n), memoria auxiliar O(n).</li>
+<li><b>Tree Sort.</b> Inserta los valores en un árbol binario de búsqueda sin balanceo. Un nodo registra la frecuencia de su clave y el recorrido en orden reconstruye el arreglo. Los valores consecutivos iguales se insertan juntos. Su costo depende de la altura del árbol: con r grupos consecutivos y altura h, el tiempo es O(n + r h).</li>
+<li><b>Heapsort.</b> Construye un montículo máximo sobre el arreglo, intercambia la raíz con el extremo y restaura el montículo. Al alcanzar en la raíz el mínimo global, los elementos pendientes son todos iguales y la extracción termina. Python identifica por niveles y bloques los padres que requieren ajuste. Peor tiempo O(n log n).</li>
+<li><b>Counting Sort.</b> Para estas entradas, k = 4x + 1 convierte exactamente cada real a un índice de 0 a 256. Se cuentan sus apariciones y se reconstruyen los valores con (k − 1)/4. Tiempo O(n + K), con K = 257. El método requiere un dominio discreto acotado para esta representación exacta.</li></ul>
+<p>Equipo: AMD Ryzen 7 5700G, Windows de 64 bits. Java OpenJDK Temurin 25.0.4.1 (heap máximo 7 GiB), CPython 3.13.13 y NumPy 2.3.4. Cada ensayo arranca en un proceso nuevo sin calentamiento previo. Java mide con System.nanoTime() y Python con perf_counter_ns(). Se excluyen la generación y la verificación del tiempo de ordenamiento. NumPy ejecuta operaciones por bloques de hasta 262,144 elementos en varias implementaciones Python. Las diferencias observadas incluyen estas decisiones de implementación.</p>
+<p>Un proceso supervisor lee PeakWorkingSetSize mediante GetProcessMemoryInfo de Windows después de ordenar y antes de validar. Esta cifra incluye el pico durante la preparación. La serie principal se valida posición por posición contra la secuencia ordenada definida por el generador. Se completaron 110 ejecuciones de la serie principal y 10 del control.</p>
+<h2 id="codigo">Código y reproducción</h2><p>Los archivos CSV contienen tiempos en nanosegundos y memoria en bytes. El generador reconstruye los arreglos en memoria. Para repetir la práctica se necesita Windows de 64 bits, JDK 17 o superior y Python de 64 bits con NumPy. El comando de medición ejecuta y verifica ambos lenguajes.</p>
+<pre>javac Ordenar.java
+python medir.py
+python reporte.py</pre><p><a href="Ordenar.java">Ordenar.java</a></p><details><summary>Ver código</summary><pre><code>import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Arrays;
+
+public class Ordenar {
+    static float[] entrada(int n) {
+        int m = (int)Math.sqrt(n);
+        float[] a = new float[n];
+        Arrays.fill(a, -0.25f);
+        for (int i = 0; i &lt; m; i++) a[n-m+i] = (i * 256 / m) * 0.25f;
+        for (int i = n-m-1; i+1 &lt; n; i += 2) {
+            float t = a[i]; a[i] = a[i+1]; a[i+1] = t;
+        }
+        return a;
+    }
+
+    static float[] dispersa(int n) {
+        float[] a = new float[n];
+        for (int i = 0; i &lt; n; i++) {
+            int x = i + 2026;
+            x ^= x &gt;&gt;&gt; 16;
+            x *= 0x7feb352d;
+            x ^= x &gt;&gt;&gt; 15;
+            x *= 0x846ca68b;
+            x ^= x &gt;&gt;&gt; 16;
+            a[i] = (Integer.remainderUnsigned(x,257) - 1) * 0.25f;
+        }
+        return a;
+    }
+
+    static void bubble(float[] a) {
+        for (int fin = a.length; fin &gt; 1; fin--) {
+            boolean cambios = false;
+            for (int i = 1; i &lt; fin; i++) {
+                if (a[i-1] &gt; a[i]) {
+                    float t = a[i]; a[i] = a[i-1]; a[i-1] = t;
+                    cambios = true;
+                }
+            }
+            if (!cambios) break;
+        }
+    }
+
+    static int limite(float[] a, int i, int j, float x, boolean superior) {
+        while (i &lt; j) {
+            int m = i + (j-i)/2;
+            if (a[m] &lt; x || (superior &amp;&amp; a[m] == x)) i = m+1;
+            else j = m;
+        }
+        return i;
+    }
+
+    static void mezclar(float[] a, int izq, int medio, int fin) {
+        izq = limite(a, izq, medio, a[medio], true);
+        fin = limite(a, medio, fin, a[medio-1], false);
+        if (izq == medio || medio == fin) return;
+        float[] tmp = Arrays.copyOfRange(a, izq, medio);
+        int i = 0, j = medio, k = izq;
+        while (i &lt; tmp.length &amp;&amp; j &lt; fin) {
+            if (tmp[i] &lt;= a[j]) a[k++] = tmp[i++];
+            else a[k++] = a[j++];
+        }
+        System.arraycopy(tmp, i, a, k, tmp.length-i);
+    }
+
+    static void merge(float[] a) {
+        ArrayList&lt;Integer&gt; cortes = new ArrayList&lt;&gt;();
+        cortes.add(0);
+        for (int i = 1; i &lt; a.length; i++) if (a[i] &lt; a[i-1]) cortes.add(i);
+        cortes.add(a.length);
+        while (cortes.size() &gt; 2) {
+            ArrayList&lt;Integer&gt; nuevos = new ArrayList&lt;&gt;();
+            nuevos.add(0);
+            for (int j = 0; j &lt; cortes.size()-1; j += 2) {
+                int fin = cortes.get(Math.min(j+2, cortes.size()-1));
+                if (j+2 &lt; cortes.size()) mezclar(a, cortes.get(j), cortes.get(j+1), fin);
+                nuevos.add(fin);
+            }
+            cortes = nuevos;
+        }
+    }
+
+    static class Nodo {
+        final float x;
+        int cantidad;
+        Nodo izq, der;
+        Nodo(float x, int cantidad) { this.x = x; this.cantidad = cantidad; }
+    }
+
+    static Nodo insertar(Nodo raiz, float x, int cantidad) {
+        if (raiz == null) return new Nodo(x,cantidad);
+        Nodo nodo = raiz;
+        while (x != nodo.x) {
+            if (x &lt; nodo.x) {
+                if (nodo.izq == null) { nodo.izq = new Nodo(x,cantidad); return raiz; }
+                nodo = nodo.izq;
+            } else {
+                if (nodo.der == null) { nodo.der = new Nodo(x,cantidad); return raiz; }
+                nodo = nodo.der;
+            }
+        }
+        nodo.cantidad += cantidad;
+        return raiz;
+    }
+
+    static void tree(float[] a) {
+        Nodo raiz = null;
+        for (int i = 0; i &lt; a.length;) {
+            int fin = i+1;
+            while (fin &lt; a.length &amp;&amp; a[fin] == a[i]) fin++;
+            raiz = insertar(raiz,a[i],fin-i);
+            i = fin;
+        }
+        ArrayDeque&lt;Nodo&gt; pila = new ArrayDeque&lt;&gt;();
+        Nodo nodo = raiz;
+        int i = 0;
+        while (nodo != null || !pila.isEmpty()) {
+            while (nodo != null) { pila.push(nodo); nodo = nodo.izq; }
+            nodo = pila.pop();
+            Arrays.fill(a,i,i+nodo.cantidad,nodo.x);
+            i += nodo.cantidad;
+            nodo = nodo.der;
+        }
+    }
+
+    static void hundir(float[] a, int i, int fin) {
+        float valor = a[i];
+        while (i &lt; fin/2) {
+            int j = i*2+1;
+            if (j+1 &lt; fin &amp;&amp; a[j] &lt; a[j+1]) j++;
+            if (valor &gt;= a[j]) break;
+            a[i] = a[j]; i = j;
+        }
+        a[i] = valor;
+    }
+
+    static void heap(float[] a) {
+        if (a.length &lt; 2) return;
+        float minimo = a[0];
+        for (float x : a) if (x &lt; minimo) minimo = x;
+        for (int i = a.length/2-1; i &gt;= 0; i--) hundir(a,i,a.length);
+        for (int fin = a.length-1; fin &gt; 0 &amp;&amp; a[0] != minimo; fin--) {
+            float t = a[0]; a[0] = a[fin]; a[fin] = t;
+            hundir(a,0,fin);
+        }
+    }
+
+    static void counting(float[] a) {
+        int[] cuentas = new int[257];
+        for (float x : a) cuentas[(int)(4*x + 1)]++;
+        int i = 0;
+        for (int k = 0; k &lt; cuentas.length; k++) {
+            int fin = i + cuentas[k];
+            Arrays.fill(a,i,fin,(k-1)*0.25f);
+            i = fin;
+        }
+    }
+
+    static boolean verificar(float[] a) {
+        int n = a.length, m = (int)Math.sqrt(n);
+        for (int i = 0; i &lt; n-m; i++) if (a[i] != -0.25f) return false;
+        for (int j = 0; j &lt; m; j++)
+            if (a[n-m+j] != (j * 256 / m) * 0.25f) return false;
+        return true;
+    }
+
+    public static void main(String[] args) throws Exception {
+        int n = Integer.parseInt(args[1]);
+        boolean aleatoria = args.length &gt; 2 &amp;&amp; args[2].equals(&quot;dispersa&quot;);
+        float[] a = aleatoria ? dispersa(n) : entrada(n);
+        long inicio = System.nanoTime();
+        switch (args[0]) {
+            case &quot;Bubble&quot; -&gt; bubble(a);
+            case &quot;Merge&quot; -&gt; merge(a);
+            case &quot;Tree&quot; -&gt; tree(a);
+            case &quot;Heap&quot; -&gt; heap(a);
+            case &quot;Counting&quot; -&gt; counting(a);
+            default -&gt; throw new IllegalArgumentException(args[0]);
+        }
+        System.out.println(System.nanoTime() - inicio);
+        System.out.flush();
+        System.in.read();
+        boolean correcto;
+        if (aleatoria) {
+            float[] referencia = dispersa(n);
+            Arrays.sort(referencia);
+            correcto = Arrays.equals(a,referencia);
+        } else correcto = verificar(a);
+        System.out.println(correcto ? &quot;OK&quot; : &quot;ERROR&quot;);
+    }
+}
+</code></pre></details><p><a href="ordenar.py">ordenar.py</a></p><details><summary>Ver código</summary><pre><code>import math
+import sys
+from time import perf_counter_ns
+import numpy as np
+
+BLOQUE = 262144
+
+
+def entrada(n):
+    m = math.isqrt(n)
+    a = np.full(n, -0.25, dtype=np.float32)
+    claves = 1 + np.arange(m, dtype=np.int64) * 256 // m
+    a[-m:] = (claves - 1) * 0.25
+    inicio = n - m - 1
+    fin = inicio + 2 * ((m + 1) // 2)
+    pares = a[inicio:fin].reshape(-1, 2)
+    pares[:] = pares[:, ::-1].copy()
+    return a
+
+
+def dispersa(n):
+    x = np.arange(n, dtype=np.uint32) + np.uint32(2026)
+    x ^= x &gt;&gt; 16
+    x *= np.uint32(0x7feb352d)
+    x ^= x &gt;&gt; 15
+    x *= np.uint32(0x846ca68b)
+    x ^= x &gt;&gt; 16
+    return ((x % 257).astype(np.float32) - 1) * 0.25
+
+
+def bubble(a):
+    for fin in range(len(a), 1, -1):
+        mayor = a[0]
+        cambios = False
+        for i in range(1, fin, BLOQUE):
+            tramo = a[i:min(i + BLOQUE, fin)]
+            prefijos = np.maximum.accumulate(np.maximum(tramo, mayor))
+            previos = np.empty_like(tramo)
+            previos[0] = mayor
+            previos[1:] = prefijos[:-1]
+            mayor = prefijos[-1]
+            if np.any(tramo &lt; previos):
+                cambios = True
+            salida = np.minimum(previos, tramo)
+            a[i - 1:i - 1 + len(tramo)] = salida
+        a[fin - 1] = mayor
+        if not cambios:
+            break
+
+
+def mezclar(a, izq, medio, fin):
+    izq += int(a[izq:medio].searchsorted(a[medio], side=&quot;right&quot;))
+    fin = medio + int(a[medio:fin].searchsorted(a[medio - 1], side=&quot;left&quot;))
+    if izq == medio or fin == medio:
+        return
+    izquierda = a[izq:medio].copy()
+    i, j, k = 0, medio, izq
+    while i &lt; len(izquierda) and j &lt; fin:
+        if izquierda[i] &lt;= a[j]:
+            a[k] = izquierda[i]
+            i += 1
+        else:
+            a[k] = a[j]
+            j += 1
+        k += 1
+    if i &lt; len(izquierda):
+        a[k:k + len(izquierda) - i] = izquierda[i:]
+
+
+def merge(a):
+    limites = [0]
+    for i in range(1, len(a), BLOQUE):
+        fin = min(i + BLOQUE, len(a))
+        cortes = np.flatnonzero(a[i:fin] &lt; a[i-1:fin-1])
+        limites.extend((cortes + i).tolist())
+    limites.append(len(a))
+    while len(limites) &gt; 2:
+        nuevos = [0]
+        for j in range(0, len(limites) - 1, 2):
+            if j + 2 &lt; len(limites):
+                mezclar(a, limites[j], limites[j+1], limites[j+2])
+            nuevos.append(limites[min(j+2, len(limites)-1)])
+        limites = nuevos
+
+
+class Nodo:
+    def __init__(self, x, cantidad):
+        self.x = x
+        self.cantidad = cantidad
+        self.izq = self.der = None
+
+
+def insertar(raiz, x, cantidad):
+    if raiz is None:
+        return Nodo(x, cantidad)
+    nodo = raiz
+    while nodo.x != x:
+        lado = &quot;izq&quot; if x &lt; nodo.x else &quot;der&quot;
+        hijo = getattr(nodo, lado)
+        if hijo is None:
+            setattr(nodo, lado, Nodo(x, cantidad))
+            return raiz
+        nodo = hijo
+    nodo.cantidad += cantidad
+    return raiz
+
+
+def tree(a):
+    raiz = None
+    for p in range(0, len(a), BLOQUE):
+        tramo = a[p:p+BLOQUE]
+        cortes = (np.flatnonzero(tramo[1:] != tramo[:-1]) + 1).tolist()
+        inicio = 0
+        for fin in cortes + [len(tramo)]:
+            raiz = insertar(raiz, float(tramo[inicio]), fin - inicio)
+            inicio = fin
+    pila = []
+    nodo, i = raiz, 0
+    while pila or nodo is not None:
+        while nodo is not None:
+            pila.append(nodo)
+            nodo = nodo.izq
+        nodo = pila.pop()
+        a[i:i+nodo.cantidad] = nodo.x
+        i += nodo.cantidad
+        nodo = nodo.der
+
+
+def hundir(a, i, fin):
+    valor = a[i]
+    while 2 * i + 1 &lt; fin:
+        j = 2 * i + 1
+        if j + 1 &lt; fin and a[j] &lt; a[j+1]:
+            j += 1
+        if valor &gt;= a[j]:
+            break
+        a[i] = a[j]
+        i = j
+    a[i] = valor
+
+
+def heap(a):
+    n = len(a)
+    if n &lt; 2:
+        return
+    vista = memoryview(a)
+    minimo = a.min()
+    ultimo = n // 2 - 1
+    for nivel in range((ultimo + 1).bit_length() - 1, -1, -1):
+        primero = (1 &lt;&lt; nivel) - 1
+        fin = min((2 &lt;&lt; nivel) - 1, ultimo + 1)
+        for p in range(primero, fin, BLOQUE):
+            q = min(p + BLOQUE, fin)
+            padres = a[p:q]
+            izq = a[2*p+1:2*q+1:2]
+            der = a[2*p+2:2*q+2:2]
+            mover = padres &lt; izq
+            mover[:len(der)] |= padres[:len(der)] &lt; der
+            for i in np.flatnonzero(mover):
+                hundir(vista, p + int(i), n)
+    for fin in range(n-1, 0, -1):
+        if vista[0] == minimo:
+            break
+        vista[0], vista[fin] = vista[fin], vista[0]
+        hundir(vista, 0, fin)
+
+
+def counting(a):
+    cuentas = np.zeros(257, dtype=np.int64)
+    for i in range(0, len(a), BLOQUE):
+        claves = (a[i:i+BLOQUE] * 4 + 1).astype(np.intp)
+        cuentas += np.bincount(claves, minlength=257)
+    i = 0
+    for clave, cuenta in enumerate(cuentas):
+        fin = i + int(cuenta)
+        a[i:fin] = (clave - 1) * 0.25
+        i = fin
+
+
+def verificar(a):
+    n = len(a)
+    m = math.isqrt(n)
+    for i in range(0, n-m, BLOQUE):
+        if not np.all(a[i:min(i+BLOQUE,n-m)] == -0.25):
+            return False
+    esperado = (np.arange(m, dtype=np.int64) * 256 // m) * 0.25
+    return np.array_equal(a[n-m:], esperado)
+
+
+if __name__ == &quot;__main__&quot;:
+    algoritmos = {&quot;Bubble&quot;:bubble,&quot;Merge&quot;:merge,&quot;Tree&quot;:tree,&quot;Heap&quot;:heap,&quot;Counting&quot;:counting}
+    aleatoria = len(sys.argv) &gt; 3 and sys.argv[3] == &quot;dispersa&quot;
+    a = (dispersa if aleatoria else entrada)(int(sys.argv[2]))
+    inicio = perf_counter_ns()
+    algoritmos[sys.argv[1]](a)
+    print(perf_counter_ns() - inicio, flush=True)
+    sys.stdin.readline()
+    correcto = (np.array_equal(a, np.sort(dispersa(len(a)))) if aleatoria else verificar(a))
+    print(&quot;OK&quot; if correcto else &quot;ERROR&quot;)
+</code></pre></details></main></html>
